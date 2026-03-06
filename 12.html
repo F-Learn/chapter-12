@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 12 · Oncologic Disorders</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #4a2b4a, #311d31);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: #f7ecf5;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 40px rgba(70, 20, 50, 0.5);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #a54f7a, #753a5a);
+            color: white;
+            padding: 20px 30px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            border-bottom: 5px solid #f7bad2;
+            box-shadow: 0 8px 15px #4a2840;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1::before {
+            content: "🎗️";
+            font-size: 2.3rem;
+            filter: drop-shadow(0 0 4px #ffd0e6);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .counter {
+            background: #7a4162;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            min-width: 110px;
+            text-align: center;
+            backdrop-filter: blur(3px);
+            border: 2px solid #fdcde5;
+            color: #fff0f8;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #f0d5e6;
+            flex-shrink: 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #ca7aa6, #a6517f);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 12px #d787b3;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 30px;
+            background: #fae2f1;
+        }
+
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: white;
+            border-radius: 32px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(140, 60, 100, 0.2);
+            border: 2px solid #f7c6e0;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .question-header {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            background: linear-gradient(145deg, #b45989, #8c3d68);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            border: 3px solid #fecde7;
+            box-shadow: 0 7px 0 #582f48;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #612e4c;
+            flex-grow: 1;
+            font-weight: 600;
+            padding-right: 15px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 20px 22px;
+            border: 3px solid #fcd4ea;
+            border-radius: 22px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.15rem;
+            box-shadow: 0 5px 12px rgba(140, 50, 90, 0.08);
+        }
+
+        .option:hover {
+            background: #fff0f8;
+            border-color: #c7719e;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 25px rgba(170, 70, 120, 0.15);
+        }
+
+        .option-letter {
+            background: linear-gradient(145deg, #b15686, #863b64);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            font-size: 1.3rem;
+            border: 2px solid #fdd1ec;
+        }
+
+        .option.correct {
+            background: linear-gradient(145deg, #c6e6d4, #b2dec6);
+            border-color: #2b7a56;
+            color: #1b4f32;
+        }
+        .option.correct .option-letter {
+            background: #1f7a51;
+            border-color: #b7f0d4;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(145deg, #fad7d2, #fecbc3);
+            border-color: #b14242;
+            color: #631e1e;
+        }
+        .option.incorrect .option-letter {
+            background: #b84545;
+            border-color: #f5b7b7;
+        }
+
+        .feedback-area {
+            flex-shrink: 0;
+        }
+
+        .feedback {
+            padding: 25px;
+            border-radius: 20px;
+            display: none;
+            align-items: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            animation: slideIn 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(145deg, #daf0da, #c8e6c8);
+            border: 3px solid #2e7d5a;
+            color: #1b4d2b;
+            display: flex;
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(145deg, #ffdedb, #fecbc7);
+            border: 3px solid #bb3b3b;
+            color: #632020;
+            display: flex;
+        }
+
+        .feedback-icon {
+            font-size: 2rem;
+        }
+
+        .rationale {
+            background: linear-gradient(145deg, #fdedf6, #fddff0);
+            border: 3px solid #b45a87;
+            border-radius: 20px;
+            padding: 25px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        .rationale.show {
+            display: block;
+        }
+        .rationale h4 {
+            color: #963a6a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+        }
+        .rationale p {
+            color: #6c2a4e;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 35px;
+            background: #f5d3e9;
+            border-top: 3px solid #e7b7d4;
+            flex-shrink: 0;
+            height: 85px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 16px 42px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            box-shadow: 0 6px 0 #683e58;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #ad5583, #853d64);
+            color: white;
+            border: 2px solid #fdc7e6;
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 #4d2d41, 0 8px 20px #b1598c;
+        }
+        .btn-secondary {
+            background: linear-gradient(145deg, #916286, #6a4760);
+            color: white;
+            border: 2px solid #fad0ea;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 #3e2d3a, 0 8px 20px #94618a;
+        }
+        .btn-cancel {
+            background: linear-gradient(145deg, #c27f7f, #aa4a4a);
+            color: white;
+            display: none;
+            border: 2px solid #f3baba;
+        }
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 0 #632d2d;
+        }
+        .btn-cancel.show {
+            display: flex;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 4px 0 #5a3e55;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 700px) {
+            .question-text { font-size: 1.2rem; }
+            .option { font-size: 1rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="header-content">
+            <h1>Chapter 12: Oncologic Disorders</h1>
+            <div class="subtitle">35 questions · cancer prevention · chemotherapy · radiation · hospice</div>
+        </div>
+        <div class="counter" id="counter">1/35</div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="main-content">
+        <div class="question-area">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-text" id="question"></div>
+            </div>
+            
+            <div class="options-container" id="options"></div>
+        </div>
+        
+        <div class="feedback-area">
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>🎗️ ONCOLOGY RATIONALE:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">⬅️ PREV</button>
+        <div class="nav-buttons">
+            <button class="btn btn-cancel" id="cancelBtn" onclick="cancelSelection()">✖️ CANCEL</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">NEXT ➡️</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----- Chapter 12 exact questions (35 items) -----
+    const questions = [
+        { //1
+            id: 1,
+            question: "The public health nurse is presenting a health promotion class to a group at a local community center. Which intervention most directly addresses the leading cause of cancer deaths in North America?",
+            options: [
+                "A. Monthly self-breast exams",
+                "B. Smoking cessation",
+                "C. Annual colonoscopies",
+                "D. Monthly testicular exams"
+            ],
+            correct: 1, // B
+            rationale: "Lung cancer leading cause of death; smoking cessation directly addresses it. (PTS:1 REF:p.305)"
+        },
+        { //2
+            id: 2,
+            question: "A nurse who works in an oncology clinic is assessing a client who has arrived for a 2-month follow-up appointment following chemotherapy. The nurse notes that the client's skin appears yellow. Which blood tests should be done to further explore this clinical sign?",
+            options: [
+                "A. Liver function tests (LFTs)",
+                "B. Complete blood count (CBC)",
+                "C. Platelet count",
+                "D. Blood urea nitrogen and creatinine"
+            ],
+            correct: 0, // A
+            rationale: "Yellow skin (jaundice) suggests liver involvement; LFTs indicated. (PTS:1 REF:p.328)"
+        },
+        { //3
+            id: 3,
+            question: "The nurse is conducting a health education about cancer prevention to a group of adults. What menu best demonstrates dietary choices for potentially reducing the risks of cancer?",
+            options: [
+                "A. Smoked salmon and green beans",
+                "B. Pork chops and fried green tomatoes",
+                "C. Baked apricot chicken and steamed broccoli",
+                "D. Liver, onions, and steamed peas"
+            ],
+            correct: 2, // C
+            rationale: "Fruits & veggies reduce risk; limit salt-cured/processed meats. (PTS:1 REF:p.309)"
+        },
+        { //4
+            id: 4,
+            question: "Which nursing action best demonstrates primary cancer prevention?",
+            options: [
+                "A. Encouraging yearly Pap tests",
+                "B. Teaching testicular self-examination",
+                "C. Promoting and providing vaccines",
+                "D. Facilitating screening mammograms"
+            ],
+            correct: 2, // C
+            rationale: "Primary prevention = reduce risk (vaccines). Secondary = screening. (PTS:1 REF:p.331)"
+        },
+        { //5
+            id: 5,
+            question: "A woman with a family history of breast cancer received a positive result on a breast tumor marking test and is requesting a bilateral mastectomy. This surgery is an example of which type of oncologic surgery?",
+            options: [
+                "A. Salvage surgery",
+                "B. Palliative surgery",
+                "C. Prophylactic surgery",
+                "D. Reconstructive surgery"
+            ],
+            correct: 2, // C
+            rationale: "Prophylactic surgery = removal of nonvital tissues at high risk. (PTS:1 REF:p.314)"
+        },
+        { //6
+            id: 6,
+            question: "The nurse is caring for a client who is to begin receiving external radiation for a malignant tumor of the neck. While providing client education, what potential adverse effects should the nurse discuss with the client?",
+            options: [
+                "A. Impaired nutritional status",
+                "B. Cognitive changes",
+                "C. Diarrhea",
+                "D. Alopecia"
+            ],
+            correct: 0, // A
+            rationale: "Head/neck radiation → oral mucositis, taste changes → impaired nutrition. (PTS:1 REF:p.336)"
+        },
+        { //7
+            id: 7,
+            question: "While a client is receiving intravenous (IV) doxorubicin hydrochloride for the treatment of cancer, the nurse observes swelling and pain at the IV site. The nurse should prioritize which action?",
+            options: [
+                "A. Stopping the administration of the drug immediately",
+                "B. Notifying the client's health care provider",
+                "C. Continuing the infusion but decreasing the rate",
+                "D. Applying a warm compress to the infusion site"
+            ],
+            correct: 0, // A
+            rationale: "Doxorubicin is vesicant; stop infusion immediately if extravasation suspected. (PTS:1 REF:p.325)"
+        },
+        { //8
+            id: 8,
+            question: "A client newly diagnosed with cancer is scheduled to begin chemotherapy treatment and the nurse is providing anticipatory guidance about potential adverse effects. When addressing the most common adverse effect, what should the nurse describe?",
+            options: [
+                "A. Pruritis (itching)",
+                "B. Nausea and vomiting",
+                "C. Altered glucose metabolism",
+                "D. Confusion"
+            ],
+            correct: 1, // B
+            rationale: "Nausea and vomiting most common side effects of chemo. (PTS:1 REF:p.322)"
+        },
+        { //9
+            id: 9,
+            question: "A client on the oncology unit is receiving carmustine, a chemotherapy agent, and the nurse is aware that a significant side effect of this medication is thrombocytopenia. Which symptom should the nurse assess for in clients at risk for thrombocytopenia?",
+            options: [
+                "A. Interrupted sleep pattern",
+                "B. Hot flashes",
+                "C. Epistaxis",
+                "D. Increased weight"
+            ],
+            correct: 2, // C
+            rationale: "Thrombocytopenia → bleeding risk (epistaxis, bruising). (PTS:1 REF:p.348)"
+        },
+        { //10
+            id: 10,
+            question: "The nurse manager is orienting a new nurse to the oncology unit. When reviewing the safe administration of antineoplastic agents, which action should the nurse manager emphasize?",
+            options: [
+                "A. Adjust the dose to the client's present symptoms.",
+                "B. Wash hands with an alcohol-based cleanser following administration.",
+                "C. Use gloves and a lab coat when preparing the medication.",
+                "D. Dispose of the antineoplastic wastes in the hazardous waste receptacle."
+            ],
+            correct: 3, // D
+            rationale: "Antineoplastic waste = hazardous material; proper disposal required. (PTS:1 REF:p.327)"
+        },
+        { //11
+            id: 11,
+            question: "A nurse provides care on a bone marrow transplant unit and is preparing a client for a hematopoietic stem cell transplantation (HSCT) the following day. Which information should the nurse emphasize to the client's family and friends?",
+            options: [
+                "A. 'Your family should likely gather at the bedside in case there is a negative outcome.'",
+                "B. 'Make sure the client doesn't eat any food in the 24 hours before the procedure.'",
+                "C. 'Wear a hospital gown when you go into the client's room.'",
+                "D. 'Do not visit if you've had a recent infection.'"
+            ],
+            correct: 3, // D
+            rationale: "HSCT clients immunosuppressed; avoid visitors with recent infection. (PTS:1 REF:p.329)"
+        },
+        { //12
+            id: 12,
+            question: "During a routine mammogram, a client asks the nurse whether breast cancer causes the most deaths. Which type of cancer is the leading cause of death in the United States?",
+            options: [
+                "A. Colorectal",
+                "B. Prostate",
+                "C. Lung",
+                "D. Breast"
+            ],
+            correct: 2, // C
+            rationale: "Lung cancer leading cause cancer deaths in US. (PTS:1 REF:p.303)"
+        },
+        { //13
+            id: 13,
+            question: "The nurse on a bone marrow transplant unit is caring for a client with cancer who has just begun hematopoietic stem cell transplantation (HSCT). What is the priority nursing diagnosis for this client?",
+            options: [
+                "A. Fatigue related to altered metabolic processes",
+                "B. Altered nutrition: less than body requirements related to anorexia",
+                "C. Risk for infection related to altered immunologic response",
+                "D. Body image disturbance related to weight loss and anorexia"
+            ],
+            correct: 2, // C
+            rationale: "HSCT → high infection risk due to immunosuppression. (PTS:1 REF:p.337)"
+        },
+        { //14
+            id: 14,
+            question: "While on spring break, a 22-year-old client was taken to the hospital for heat stroke and alcohol poisoning. The client is worried and states that a biopsy was taken and showed 'some kind of benign condition.' Which response by the nurse would be best?",
+            options: [
+                "A. 'I understand that you are worried. Benign conditions are noncancerous, but let's look at your chart to see your results.'",
+                "B. 'You have every right to be upset; a benign condition means you may have cancerous cells. Let me call your health care provider to talk to you.'",
+                "C. 'Are you sure a biopsy was done? Your admitting diagnosis would not prompt that kind of procedure.'",
+                "D. 'Do not worry; if something was wrong, your primary health care provider would have told you and started treatment.'"
+            ],
+            correct: 0, // A
+            rationale: "Acknowledge feelings, clarify benign = noncancerous, verify chart. (PTS:1 REF:p.354)"
+        },
+        { //15
+            id: 15,
+            question: "A client with terminal small-cell lung cancer has been given a six-month prognosis and wants to die at home. The health care team believes the condition warrants inpatient care. The nurse might suggest which compromise?",
+            options: [
+                "A. Discuss a referral for rehabilitation hospital.",
+                "B. Panel the client for a personal care home.",
+                "C. Discuss a referral for acute care.",
+                "D. Discuss a referral for hospice care."
+            ],
+            correct: 3, // D
+            rationale: "Hospice care can be provided at home; supports client/family. (PTS:1 REF:p.363)"
+        },
+        { //16
+            id: 16,
+            question: "The clinic nurse is caring for an adult oncology client who reports extreme fatigue and weakness after the first week of radiation therapy. Which response by the nurse would best reassure this client?",
+            options: [
+                "A. 'These symptoms usually result from radiation therapy; however, we will continue to monitor your laboratory studies and test results.'",
+                "B. 'These symptoms are part of your disease and are an unfortunately inevitable part of living with cancer.'",
+                "C. 'Try not to be concerned about these symptoms. Every client feels this way after having radiation therapy.'",
+                "D. 'Even though it is uncomfortable, this is a good sign. It means that only the cancer cells are dying.'"
+            ],
+            correct: 0, // A
+            rationale: "Fatigue common post-radiation; monitor, not dismiss. (PTS:1 REF:p.318)"
+        },
+        { //17
+            id: 17,
+            question: "A 16-year-old female client has post-chemotherapy alopecia. This prompts the nursing diagnoses of Disturbed Body Image and Situational Low Self-Esteem. Which response by the client would best indicate improved coping related to these diagnoses?",
+            options: [
+                "A. Requests that her family bring her makeup and a wig",
+                "B. Begins to discuss the future with her family",
+                "C. Reports less disruption from pain and discomfort",
+                "D. Cries openly when discussing her disease"
+            ],
+            correct: 0, // A
+            rationale: "Interest in appearance (wig/makeup) suggests improved body image. (PTS:1 REF:p.342)"
+        },
+        { //18
+            id: 18,
+            question: "An adult client with leukemia will soon begin chemotherapy. What would the nurse do to combat the most common adverse effects of chemotherapy?",
+            options: [
+                "A. Administer an antiemetic.",
+                "B. Administer an antimetabolite.",
+                "C. Administer a tumor antibiotic.",
+                "D. Administer an anticoagulant."
+            ],
+            correct: 0, // A
+            rationale: "Antiemetics treat nausea/vomiting, most common chemo side effect. (PTS:1 REF:p.326)"
+        },
+        { //19
+            id: 19,
+            question: "A client has been hospitalized for a wedge resection of the left lower lung lobe after a routine chest x-ray showed carcinoma. The client reports feeling anxious and asks to smoke. Which statement by the nurse would be most therapeutic?",
+            options: [
+                "A. 'Smoking is the reason you are here.'",
+                "B. 'The doctor left orders for you not to smoke.'",
+                "C. 'You are anxious about the surgery. Do you see smoking as helping?'",
+                "D. 'Smoking is OK right now, but after your surgery it is contraindicated.'"
+            ],
+            correct: 2, // C
+            rationale: "Acknowledge anxiety and explore connection; avoid belittling. (PTS:1 REF:p.315)"
+        },
+        { //20
+            id: 20,
+            question: "An oncology nurse educator is providing health education to a client who has been diagnosed with skin cancer. The client's wife has asked about the differences between normal cells and cancer cells. What characteristic of a cancer cell should the educator cite?",
+            options: [
+                "A. Malignant cells possess greater mobility than normal body cells.",
+                "B. Malignant cells contain proteins called tumor-associated antigens.",
+                "C. Chromosomes contained in cancer cells are more durable and stable than those of normal cells.",
+                "D. The nuclei of cancer cells are unusually large, but regularly shaped."
+            ],
+            correct: 1, // B
+            rationale: "Cancer cells have tumor-associated antigens (CEA, PSA). (PTS:1 REF:p.308)"
+        },
+        { //21
+            id: 21,
+            question: "A client's most recent diagnostic imaging has revealed that lung cancer has metastasized to the bones and liver. What is the most likely mechanism by which the client's cancer cells spread?",
+            options: [
+                "A. Apoptosis",
+                "B. Lymphatic circulation",
+                "C. Invasion",
+                "D. Angiogenesis"
+            ],
+            correct: 1, // B
+            rationale: "Lymphatic spread is most common mechanism of metastasis. (PTS:1 REF:p.312)"
+        },
+        { //22
+            id: 22,
+            question: "The nurse is describing some of the major characteristics of cancer to a client who has recently received a diagnosis of malignant melanoma. When differentiating between benign and malignant cancer cells, the nurse should explain differences in which of the following aspects? Select all that apply.",
+            options: [
+                "A. Rate of growth",
+                "B. Ability to cause death",
+                "C. Cell size",
+                "D. Cell location",
+                "E. Ability to spread"
+            ],
+            correct: [0,1,4], // A, B, E
+            rationale: "Benign vs malignant: growth rate, metastasis, ability to cause death. (PTS:1 REF:p.303)"
+        },
+        { //23
+            id: 23,
+            question: "When discussing with a client factors that distinguish malignant cells from benign cells of the same tissue type, which characteristic should the nurse mention?",
+            options: [
+                "A. Slow rate of mitosis of cancer cells",
+                "B. Different proteins in the cell membrane",
+                "C. Differing size of the cells",
+                "D. Different molecular structure in the cells"
+            ],
+            correct: 1, // B
+            rationale: "Malignant cells have tumor-associated antigens (proteins) in membrane. (PTS:1 REF:p.303)"
+        },
+        { //24
+            id: 24,
+            question: "The nurse is performing an initial assessment of a 75-year-old client who has just relocated to the long-term care facility. During the nurse's interview with the client, the client admits drinking around 600 mL (20 oz) of vodka every evening. What types of cancer does this put the client at risk for? Select all that apply.",
+            options: [
+                "A. Malignant melanoma",
+                "B. Brain cancer",
+                "C. Breast cancer",
+                "D. Esophageal cancer",
+                "E. Liver cancer"
+            ],
+            correct: [2,3,4], // C, D, E
+            rationale: "Alcohol increases risk of mouth, pharynx, larynx, esophagus, liver, colorectum, breast. (PTS:1 REF:p.307)"
+        },
+        { //25
+            id: 25,
+            question: "A public health nurse has formed an interdisciplinary team that is developing an educational program entitled Cancer: The Risks and What You Can Do About Them. Participants will receive information, but the major focus will be screening for relevant cancers. This program is an example of what type of health promotion activity?",
+            options: [
+                "A. Disease prophylaxis",
+                "B. Risk reduction",
+                "C. Secondary prevention",
+                "D. Tertiary prevention"
+            ],
+            correct: 2, // C
+            rationale: "Secondary prevention = screening & early detection. (PTS:1 REF:p.308)"
+        },
+        { //26
+            id: 26,
+            question: "A 62-year-old woman diagnosed with breast cancer is scheduled for a partial mastectomy. The oncology nurse explained that the surgeon will want to take tissue samples to ensure the disease has not spread to adjacent axillary lymph nodes. The client has asked if they will have her lymph nodes dissected, like her mother did several years ago. What alternative to lymph node dissection will this client most likely undergo?",
+            options: [
+                "A. Lymphadenectomy",
+                "B. Needle biopsy",
+                "C. Open biopsy",
+                "D. Sentinel node biopsy"
+            ],
+            correct: 3, // D
+            rationale: "Sentinel lymph node biopsy is minimally invasive alternative to lymphadenectomy. (PTS:1 REF:p.313)"
+        },
+        { //27
+            id: 27,
+            question: "The nurse is caring for a client who has just been told that the client's stage IV colon cancer has recurred and metastasized to the liver. The oncologist offers the client the option of surgery to treat the progression of this disease. What type of surgery does the oncologist offer?",
+            options: [
+                "A. Palliative",
+                "B. Reconstructive",
+                "C. Salvage",
+                "D. Prophylactic"
+            ],
+            correct: 0, // A
+            rationale: "Palliative surgery relieves complications (obstruction, pain) when cure not possible. (PTS:1 REF:p.315)"
+        },
+        { //28
+            id: 28,
+            question: "The nurse is caring for a client with an advanced stage of breast cancer and the client has recently learned that the cancer has metastasized. The nurse enters the room and finds the client struggling to breathe, and the nurse's rapid assessment reveals that the client's jugular veins are distended. The nurse should suspect the development of what oncologic emergency?",
+            options: [
+                "A. Increased intracranial pressure",
+                "B. Superior vena cava syndrome (SVCS)",
+                "C. Spinal cord compression",
+                "D. Metastatic tumor of the neck"
+            ],
+            correct: 1, // B
+            rationale: "SVCS: dyspnea, jugular vein distension, edema of face/neck. (PTS:1 REF:p.360)"
+        },
+        { //29
+            id: 29,
+            question: "Which intervention should the nurse teach a client who is at risk for hypercalcemia?",
+            options: [
+                "A. Avoid the use of stool softeners.",
+                "B. Take laxatives daily.",
+                "C. Consume 2 to 4 L of fluid daily.",
+                "D. Restrict calcium intake."
+            ],
+            correct: 2, // C
+            rationale: "Hydration (3-4 L/day) helps manage hypercalcemia. (PTS:1 REF:p.362)"
+        },
+        { //30
+            id: 30,
+            question: "The home health nurse is performing a home visit for an oncology client discharged three days ago after completing chemotherapy treatment for non-Hodgkin lymphoma. The nurse's priority assessment should include examination for the signs and symptoms of which complication?",
+            options: [
+                "A. Tumor lysis syndrome (TLS)",
+                "B. Syndrome of inappropriate antidiuretic hormone (SIADH)",
+                "C. Disseminated intravascular coagulation (DIC)",
+                "D. Hypercalcemia"
+            ],
+            correct: 0, // A
+            rationale: "TLS common after chemo for lymphoma/leukemia; monitor. (PTS:1 REF:p.362)"
+        },
+        { //31
+            id: 31,
+            question: "The nurse is admitting an oncology client to the unit prior to surgery. The nurse reads in the electronic health record that the client has just finished radiation therapy. With knowledge of the consequent health risks, the nurse should prioritize assessments related to what health problem?",
+            options: [
+                "A. Cognitive deficits",
+                "B. Impaired wound healing",
+                "C. Cardiac tamponade",
+                "D. Tumor lysis syndrome"
+            ],
+            correct: 1, // B
+            rationale: "Radiation + surgery increases risk of impaired wound healing. (PTS:1 REF:p.315)"
+        },
+        { //32
+            id: 32,
+            question: "The hospice nurse has just admitted a new client to the program. What principle guides hospice care?",
+            options: [
+                "A. Care addresses the needs of the client as well as the needs of the family.",
+                "B. Care is focused on the client centrally and the family peripherally.",
+                "C. The focus of all aspects of care is solely on the client.",
+                "D. The care team prioritizes the client's physical needs and the family is responsible for the client's emotional needs."
+            ],
+            correct: 0, // A
+            rationale: "Hospice cares for client and family as a unit. (PTS:1 REF:p.363)"
+        },
+        { //33
+            id: 33,
+            question: "A client with a diagnosis of prostate cancer is scheduled to have an interstitial implant for high-dose radiation (HDR). What safety measure should the nurse include in this client's plan of care?",
+            options: [
+                "A. Limit the time that visitors spend at the client's bedside.",
+                "B. Teach the client to perform all aspects of basic care independently.",
+                "C. Assign male nurses to the client's care whenever possible.",
+                "D. Situate the client in a shared room with other clients receiving brachytherapy."
+            ],
+            correct: 0, // A
+            rationale: "Limit visitor time to reduce radiation exposure. (PTS:1 REF:p.319)"
+        },
+        { //34
+            id: 34,
+            question: "A client is hospitalized because a large abdominal tumor was seen on the computed tomography scan. A biopsy is ordered, and the client wants to know if 'this will cause a big scar.' Which type of biopsy will this client likely experience?",
+            options: [
+                "A. Excisional",
+                "B. Incisional",
+                "C. Needle",
+                "D. Fine needle"
+            ],
+            correct: 1, // B
+            rationale: "Incisional biopsy for large tumors (tissue sample). (PTS:1 REF:p.313)"
+        },
+        { //35
+            id: 35,
+            question: "A client was diagnosed with cancer several weeks ago and family members describe the client as 'utterly distraught.' The client has fully withdrawn from social and family contact. What is the nurse's best action?",
+            options: [
+                "A. Reassure the client and the family that these types of responses to cancer are common.",
+                "B. Refer the client to the appropriate mental health provider.",
+                "C. Educate the client about the mental health benefits of exercise.",
+                "D. Reassure the family that the client is grieving and will eventually come to terms with the diagnosis."
+            ],
+            correct: 1, // B
+            rationale: "Extreme withdrawal not typical; refer to mental health. (PTS:1 REF:p.355)"
+        }
+    ];
+
+    // ----- identical navigation/selection logic as template -----
+    let currentQuestion = 0;
+    let selectedOption = null;
+    let answers = Array(questions.length).fill(null);
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        if (!q) return;
+
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById('progressBar').style.width = `${progress}%`;
+        document.getElementById('counter').textContent = `${currentQuestion + 1}/${questions.length}`;
+        document.getElementById('questionNumber').textContent = q.id;
+
+        document.getElementById('question').innerHTML = q.question;
+        loadOptions(q);
+
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+
+        document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        const stored = answers[currentQuestion];
+        document.getElementById('nextBtn').disabled = stored === null || stored === undefined;
+        document.getElementById('nextBtn').textContent = currentQuestion >= questions.length - 1 ? 'FINISH ➡️' : 'NEXT ➡️';
+    }
+
+    function loadOptions(q) {
+        const container = document.getElementById('options');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.innerHTML = `<div class="option-letter">${String.fromCharCode(65 + idx)}</div><div>${opt}</div>`;
+            div.onclick = () => selectOption(idx);
+            container.appendChild(div);
+        });
+
+        const saved = answers[currentQuestion];
+        if (saved !== null && saved !== undefined) {
+            selectOption(saved, true);
+        }
+    }
+
+    function selectOption(index, fromMemory = false) {
+        const q = questions[currentQuestion];
+        if (!fromMemory && selectedOption !== null) return;
+
+        if (!fromMemory) {
+            selectedOption = index;
+            answers[currentQuestion] = index;
+        }
+
+        highlightSelected(index, q);
+        showFeedback(index, q);
+        document.getElementById('nextBtn').disabled = false;
+        document.getElementById('cancelBtn').classList.add('show');
+    }
+
+    function highlightSelected(index, q) {
+        const opts = document.querySelectorAll('.option');
+        opts.forEach((opt, i) => opt.classList.remove('correct', 'incorrect'));
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        if (Array.isArray(q.correct)) {
+            correctIndices.forEach(ci => opts[ci]?.classList.add('correct'));
+            if (!correctIndices.includes(index)) {
+                opts[index]?.classList.add('incorrect');
+            }
+        } else {
+            if (index === q.correct) {
+                opts[index].classList.add('correct');
+            } else {
+                opts[index].classList.add('incorrect');
+                opts[q.correct].classList.add('correct');
+            }
+        }
+    }
+
+    function showFeedback(index, q) {
+        const fb = document.getElementById('feedback');
+        const icon = document.getElementById('feedbackIcon');
+        const text = document.getElementById('feedbackText');
+        const rationaleDiv = document.getElementById('rationale');
+        const rationaleP = document.getElementById('rationaleText');
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        const isCorrect = correctIndices.includes(index);
+
+        if (isCorrect) {
+            fb.className = 'feedback correct';
+            icon.textContent = '✅';
+            text.textContent = 'CORRECT!';
+        } else {
+            fb.className = 'feedback incorrect';
+            icon.textContent = '❌';
+            const letters = correctIndices.map(c => String.fromCharCode(65 + c)).join(', ');
+            text.textContent = `INCORRECT. Correct answer(s): ${letters}`;
+        }
+
+        fb.style.display = 'flex';
+        rationaleP.innerHTML = q.rationale;
+        rationaleDiv.classList.add('show');
+    }
+
+    function cancelSelection() {
+        const q = questions[currentQuestion];
+        selectedOption = null;
+        answers[currentQuestion] = null;
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('nextBtn').disabled = true;
+    }
+
+    function nextCard() {
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            selectedOption = null;
+            loadQuestion();
+        } else {
+            currentQuestion = 0;
+            loadQuestion();
+        }
+    }
+
+    function previousCard() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            const q = questions[currentQuestion];
+            selectedOption = answers[currentQuestion];
+            loadQuestion();
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key >= '1' && e.key <= '4') selectOption(parseInt(e.key)-1);
+        else if (e.key >= 'a' && e.key <= 'd') selectOption(e.key.charCodeAt(0)-97);
+        else if (e.key >= 'A' && e.key <= 'D') selectOption(e.key.charCodeAt(0)-65);
+        else if (e.key === 'ArrowLeft' && !document.getElementById('prevBtn').disabled) previousCard();
+        else if (e.key === 'ArrowRight' && !document.getElementById('nextBtn').disabled) nextCard();
+        else if (e.key === 'Escape' && document.getElementById('cancelBtn').classList.contains('show')) cancelSelection();
+    });
+
+    loadQuestion();
+</script>
+</body>
+</html>
